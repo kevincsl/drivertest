@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>機械常識隨機測驗</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">DRIVE TEST</div>
+      <h1>機械常識隨機測驗</h1>
+      <p>從題庫中隨機抽題，快速練習判斷正確與錯誤。</p>
+    </header>
+
+    <section class="stats-grid" aria-label="測驗狀態">
+      <article class="stat-card">
+        <span class="stat-label">本輪進度</span>
+        <strong id="progressText">1 / 10</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">答對題數</span>
+        <strong id="scoreText">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">連續答對</span>
+        <strong id="streakText">0</strong>
+      </article>
+    </section>
+
+    <section class="quiz-card" id="quizCard" aria-live="polite">
+      <div class="quiz-topbar">
+        <span class="pill" id="categoryPill">題庫抽題</span>
+        <button class="ghost-button" id="reshuffleBtn" type="button">重新抽題</button>
+      </div>
+
+      <div class="progress-bar" aria-hidden="true">
+        <span id="progressBarFill"></span>
+      </div>
+
+      <div class="question-panel">
+        <div class="question-number" id="questionNumber">題目 1</div>
+        <h2 id="questionText">載入中...</h2>
+      </div>
+
+      <div class="action-row">
+        <button class="answer-button true" id="trueBtn" type="button">正確</button>
+        <button class="answer-button false" id="falseBtn" type="button">錯誤</button>
+      </div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <span class="feedback-icon" id="feedbackIcon">🤔</span>
+        <p id="feedbackText">按下「正確」或「錯誤」開始作答。</p>
+      </div>
+    </section>
+
+    <section class="review-card hidden" id="reviewCard">
+      <h2>測驗完成</h2>
+      <p id="reviewSummary"></p>
+      <div class="review-actions">
+        <button class="primary-button" id="restartBtn" type="button">再挑戰一次</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <footer class="footer">
+      內容依據《機械常識是非題-中文》整理，題目會在每次測驗重新洗牌。
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
